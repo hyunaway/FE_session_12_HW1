@@ -21,9 +21,14 @@ function PostForm({ initial = {}, submitLabel = "작성하기", onSubmit }) {
     e.preventDefault();
 
     const formData = new FormData();
-
-    // TODO: 입력받은 글 정보와 이미지 파일을 formData에 담기
+    // TODO: 입력받은 글 정보와 이미지 파일을 formData에 담기 (완!)
     // tagsText는 쉼표를 기준으로 나눈 뒤 각각 "tags"라는 이름으로 추가
+    formData.append("title", title);
+    formData.append("content", content);
+    formData.append("author", author);
+    if (imageFile) formData.append("thumbnail", imageFile); // 이미지 파일이 선택된 경우에만 추가, 없으면 null
+    tagsText.split(",").map((tag) => tag.trim()).filter((tag) => tag).forEach((tag) => formData.append("tags", tag));
+    
 
     onSubmit(formData); // 완성한 formData를 부모에게 전달
   };

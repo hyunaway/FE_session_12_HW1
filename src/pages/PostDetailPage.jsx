@@ -22,8 +22,13 @@ function PostDetailPage() {
     }
 
     const fetchPost = async () => {
-      // TODO: postId에 해당하는 게시글을 불러와 post에 저장하세요.
+      // TODO: postId에 해당하는 게시글을 불러와 post에 저장하세요. (완!)
       // 요청 실패 시 에러 상태도 함께 처리하세요.
+      try {
+        setPost(await getPost(postId));
+      } catch (err) {
+        setError("게시글을 불러오지 못했습니다...ㅠ");
+      }
     };
 
     fetchPost();
@@ -31,8 +36,9 @@ function PostDetailPage() {
 
   const handleDelete = async () => {
     if (!window.confirm("이 글을 삭제할까요?")) return;
-
-    // TODO: 현재 게시글을 삭제한 뒤 목록 페이지로 이동하세요.
+    // TODO: 현재 게시글을 삭제한 뒤 목록 페이지로 이동하세요. (완!)
+    await deletePost(postId);
+    navigate("/");
   };
 
   if (error) return <C.StateText $error>{error}</C.StateText>;

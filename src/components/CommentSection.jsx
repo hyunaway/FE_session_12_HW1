@@ -9,14 +9,30 @@ function CommentSection({ postId }) {
   const [comments, setComments] = useState([]);
   const [text, setText] = useState("");
 
+  useEffect(() => {
+    const fetchComments = async () => {
+      try {
+        setComments(await getComments(postId));
+      } catch (err) {
+        alert("댓글을 불러오지 못했습니다...ㅠ");
+      }
+    };
 
+    fetchComments();
+  }, [postId]);
 
-  const handleAdd = async () => {
-
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    const created = await createComment(postId, text);
+      setComments((prev) => [...prev, created]);
+      setText("");
   };
 
   const handleDelete = async (commentId) => {
-
+    if (!window.confirm("이 댓글을 삭제할까요?")) return;
+    await deleteComment(commentId);
+    setComments((prev) => prev.filter((c) => c.id !== commentId));
   };
 
   return (
